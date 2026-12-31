@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BugTrack AI | Create Account</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="register-page">
+
+<div class="register-card">
+
+    <div class="logo">🐞</div>
+
+    <h1>Join BugTrack AI</h1>
+    <p>Create your personal bug tracking workspace.</p>
+
+    <form action="/register" method="POST">
+
+        <input type="text" name="username"
+        placeholder="Your Username" required>
+
+        <input type="email" name="email"
+        placeholder="Email Address" required>
+
+        <input type="password" name="password"
+        placeholder="Create Password" required>
+
+        <button type="submit">Create My Account ✨</button>
+
+    </form>
+
+    <p class="bottom-text">
+        Already registered? <a href="/">Login</a>
+    </p>
+
+    <footer>Made with ♡ by BugTrack AI</footer>
+
+</div>
+
+</body>
+</html>

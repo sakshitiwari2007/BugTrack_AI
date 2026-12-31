@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BugTrack AI | Report Bug</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='report.css') }}">
+</head>
+
+<body>
+
+<div class="report-container">
+
+    <nav>
+        <div class="brand">
+            <span>🐞</span>
+            <h2>BugTrack AI</h2>
+        </div>
+
+        <a href="/dashboard">← Back to Dashboard</a>
+    </nav>
+
+    <div class="report-card">
+
+        <div class="icon">📝</div>
+
+        <p class="tagline">BUG REPORTING WORKSPACE</p>
+
+        <h1>Report a Bug</h1>
+
+        <p class="description">
+            Found something unexpected? Let AI help classify it.
+            Describe your software issue below.
+        </p>
+
+        <form action="/report" method="POST">
+
+            <label>Bug Title</label>
+
+            <input type="text"
+            name="title"
+            placeholder="Example: Login button not working"
+            required>
+
+            <label>Bug Description</label>
+
+            <textarea name="description"
+            rows="6"
+            placeholder="Explain the issue in detail..."
+            required></textarea>
+
+            <button type="submit">
+                Submit Bug Report ✨
+            </button>
+
+        </form>
+
+        <div class="note">
+            🔒 Your bug report will be securely saved in your BugTrack AI workspace.
+        </div>
+
+        <a class="back-link" href="/bugs">View Bug History →</a>
+
+    </div>
+
+    <footer>Made with ♡ by BugTrack AI</footer>
+
+</div>
+
+</body>
+</html>

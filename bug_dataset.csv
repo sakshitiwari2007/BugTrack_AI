@@ -1,0 +1,26 @@
+
+description,category
+Login button is not responding,Functional Bug
+User cannot create an account,Functional Bug
+Password reset is not working,Functional Bug
+Submit button does nothing,Functional Bug
+User cannot logout,Functional Bug
+Search feature is not working,Functional Bug
+Application takes too long to load,Performance Bug
+Dashboard loading is very slow,Performance Bug
+Page freezes during loading,Performance Bug
+Application responds slowly,Performance Bug
+Website takes too much time to open,Performance Bug
+System becomes slow with many users,Performance Bug
+Text overlaps on the dashboard,UI Bug
+Button color is displaying incorrectly,UI Bug
+Images are not aligned properly,UI Bug
+Page layout is broken,UI Bug
+Font size is too small,UI Bug
+Menu is not displaying correctly,UI Bug
+Application crashes after login,Crash Bug
+Website closes unexpectedly,Crash Bug
+Application stops responding,Crash Bug
+Page crashes when submitting a form,Crash Bug
+System crashes during file upload,Crash Bug
+Dashboard suddenly stops working,Crash Bug

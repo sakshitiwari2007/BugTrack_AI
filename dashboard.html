@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BugTrack AI | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span>🐞</span>
+            <h2>BugTrack AI</h2>
+            <small>SMART BUG MANAGEMENT</small>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <a class="active" href="/dashboard">▦ Dashboard</a>
+        <a href="/report">＋ Report a Bug</a>
+        <a href="/bugs">▤ Bug History</a>
+
+        <div class="sidebar-bottom">
+            <a href="/logout">↪ Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <p class="eyebrow">YOUR WORKSPACE</p>
+                <h1>Dashboard Overview ✨</h1>
+            </div>
+            <div class="profile">👤 {{ username }}</div>
+        </div>
+
+        <section class="welcome-card">
+            <div>
+                <p class="welcome-small">WELCOME TO BUGTRACK AI</p>
+                <h1>Hello, {{ username }}! 💗</h1>
+                <p>Track, manage and classify software bugs intelligently.</p>
+                <a href="/report" class="welcome-btn">＋ Report a Bug</a>
+            </div>
+            <div class="welcome-icon">🐞</div>
+        </section>
+
+        <div class="section-heading">
+            <h2>📊 Bug Statistics</h2>
+            <p>Your project at a glance</p>
+        </div>
+
+        <section class="stats">
+
+            <div class="stat-card total-card">
+                <span class="stat-icon">🐞</span>
+                <p>Total Bugs</p>
+                <h2>{{ total }}</h2>
+                <small>All reported bugs</small>
+            </div>
+
+            <div class="stat-card open-card">
+                <span class="stat-icon">⏳</span>
+                <p>Open Bugs</p>
+                <h2>{{ open_bugs }}</h2>
+                <small>Needs attention</small>
+            </div>
+
+            <div class="stat-card closed-card">
+                <span class="stat-icon">✅</span>
+                <p>Closed Bugs</p>
+                <h2>{{ closed_bugs }}</h2>
+                <small>Successfully resolved</small>
+            </div>
+
+        </section>
+
+        <section class="charts">
+
+            <div class="section-heading">
+                <h2>📈 Bug Analytics</h2>
+                <p>Visual insights into your bug reports</p>
+            </div>
+
+            <div class="chart-grid">
+
+                <div class="chart-box">
+                    <h3>Bug Category Distribution</h3>
+                    <p>AI classification overview</p>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+
+                <div class="chart-box">
+                    <h3>Bug Status Overview</h3>
+                    <p>Open vs Closed reports</p>
+                    <canvas id="statusChart"></canvas>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="quick-actions">
+            <h2>⚡ Quick Actions</h2>
+            <p>What would you like to do today?</p>
+
+            <div class="action-links">
+                <a href="/report">＋ Report New Bug</a>
+                <a href="/bugs">View All Bugs →</a>
+            </div>
+        </section>
+
+        <section class="recent-section">
+            <div class="section-heading">
+                <h2>🕒 Recent Bug Reports</h2>
+                <p>Your latest submitted reports</p>
+            </div>
+
+            <div class="recent-table">
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>Bug Title</th>
+                        <th>AI Category</th>
+                        <th>Status</th>
+                    </tr>
+
+                    {% for bug in recent_bugs %}
+                    <tr>
+                        <td>{{ bug[0] }}</td>
+                        <td>{{ bug[1] }}</td>
+                        <td>{{ bug[3] }}</td>
+                        <td>{{ bug[4] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4">No bug reports yet.</td>
+                    </tr>
+                    {% endfor %}
+
+                </table>
+            </div>
+        </section>
+
+        <footer>Made with ♡ by BugTrack AI</footer>
+
+    </main>
+</div>
+
+<script>
+const categories = {{ category_data | map(attribute=0) | list | tojson }};
+const categoryCounts = {{ category_data | map(attribute=1) | list | tojson }};
+
+new Chart(document.getElementById('categoryChart'), {
+    type: 'doughnut',
+    data: {
+        labels: categories,
+        datasets: [{
+            data: categoryCounts,
+            backgroundColor: [
+                '#E0B4B2',
+                '#E99856',
+                '#A54055',
+                '#622347',
+                '#D58A91',
+                '#F4C49B'
+            ],
+            borderWidth: 3,
+            borderColor: '#fff8f5'
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: { color: '#622347' }
+            }
+        }
+    }
+});
+
+new Chart(document.getElementById('statusChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Open', 'Closed'],
+        datasets: [{
+            label: 'Number of Bugs',
+            data: [{{ open_bugs }}, {{ closed_bugs }}],
+            backgroundColor: ['#E99856', '#A54055'],
+            borderRadius: 10,
+            barThickness: 55
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            x: {
+                ticks: { color: '#622347' },
+                grid: { display: false }
+            },
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    color: '#622347',
+                    precision: 0
+                },
+                grid: { color: '#E0B4B2' }
+            }
+        },
+        plugins: {
+            legend: {
+                labels: { color: '#622347' }
+            }
+        }
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BugTrack AI | Bug History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bugs.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+    <nav>
+        <div class="brand">
+            <span>🐞</span>
+            <h2>BugTrack AI</h2>
+        </div>
+        <a href="/dashboard" class="back-link">← Back to Dashboard</a>
+    </nav>
+
+    <div class="header">
+        <p class="eyebrow">BUG MANAGEMENT WORKSPACE</p>
+        <h1>Bug History 📋</h1>
+        <p>Monitor, track and manage all reported software issues.</p>
+    </div>
+
+    <div class="info-banner">
+        <span>📊</span>
+        <div>
+            <h3>Your Bug Reports</h3>
+            <p>Review AI-classified bugs and monitor their resolution status.</p>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-heading">
+            <h2>All Reported Bugs</h2>
+            <span>🐞 BugTrack Records</span>
+        </div>
+
+        <div class="filter-section">
+            <input type="text" id="bugSearch"
+                placeholder="🔍 Search bugs by title, description or category..."
+                oninput="filterBugs()">
+
+            <select id="statusFilter" onchange="filterBugs()">
+                <option value="all">All Bugs</option>
+                <option value="open">Open Bugs</option>
+                <option value="closed">Closed Bugs</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Bug Title</th>
+                        <th>Description</th>
+                        <th>AI Category</th>
+                        <th>AI Confidence</th>
+                        <th>AI Priority</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bugTableBody">
+                    {% for bug in records %}
+                    <tr>
+                        <td>#{{ bug[0] }}</td>
+                        <td class="bug-title">{{ bug[1] }}</td>
+                        <td>{{ bug[2] }}</td>
+
+                        <td><span class="category">{{ bug[3] }}</span></td>
+
+                        <td>
+                            {% if bug[6] is not none %}
+                                <span class="confidence">
+                                    {{ "%.2f"|format(bug[6]) }}%
+                                </span>
+                            {% else %}
+                                <span class="confidence-unavailable">Not available</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if bug[7] == 'High' %}
+                                <span class="priority-high">🔴 High</span>
+                            {% elif bug[7] == 'Medium' %}
+                                <span class="priority-medium">🟠 Medium</span>
+                            {% elif bug[7] == 'Low' %}
+                                <span class="priority-low">🟢 Low</span>
+                            {% else %}
+                                <span class="confidence-unavailable">Not assigned</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if bug[4] == 'Open' %}
+                                <span class="open">● Open</span>
+                            {% else %}
+                                <span class="closed">● Closed</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if bug[4] == 'Open' %}
+                                <a class="close-btn" href="/update/{{ bug[0] }}">Close</a>
+                            {% else %}
+                                <span class="completed">Completed ✓</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" class="empty">No bugs reported yet. ✨</td>
+                    </tr>
+                    {% endfor %}
+
+                    <tr id="noResults" style="display:none;">
+                        <td colspan="8" class="empty">No matching bugs found. 🔍</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="bottom-action">
+        <a href="/report">＋ Report a New Bug</a>
+    </div>
+
+    <footer>Made with ♡ by BugTrack AI</footer>
+</div>
+
+<script>
+function filterBugs() {
+    let search = document.getElementById("bugSearch").value.toLowerCase();
+    let status = document.getElementById("statusFilter").value;
+
+    let rows = document.querySelectorAll("#bugTableBody tr:not(#noResults)");
+    let visibleCount = 0;
+
+    rows.forEach(function(row) {
+        if (row.cells.length < 8) return;
+
+        let text = row.innerText.toLowerCase();
+        let statusText = row.cells[6].innerText.toLowerCase();
+
+        let searchMatch = text.includes(search);
+        let statusMatch = status === "all" || statusText.includes(status);
+
+        if (searchMatch && statusMatch) {
+            row.style.display = "";
+            visibleCount++;
+        } else {
+            row.style.display = "none";
+        }
+    });
+
+    document.getElementById("noResults").style.display =
+        visibleCount === 0 ? "" : "none";
+}
+</script>
+
+</body>
+</html>

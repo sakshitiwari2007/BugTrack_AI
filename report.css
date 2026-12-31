@@ -1,0 +1,212 @@
+
+/* BUGTRACK AI - PREMIUM REPORT PAGE */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background:
+        radial-gradient(circle at top left, #A54055, transparent 40%),
+        linear-gradient(135deg, #622347, #42172f);
+    color: #622347;
+    min-height: 100vh;
+    padding: 30px 20px;
+}
+
+/* MAIN CONTAINER */
+
+.report-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 5px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand span {
+    font-size: 35px;
+}
+
+nav h2 {
+    color: #E0B4B2;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    background: #A54055;
+    padding: 12px 20px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #E99856;
+}
+
+/* REPORT CARD */
+
+.report-card {
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 42px;
+    background: #E0B4B2;
+    border: 2px solid #d69d9e;
+    border-radius: 25px;
+    box-shadow: 0 18px 50px rgba(25, 5, 20, 0.35);
+}
+
+/* ICON */
+
+.icon {
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+/* HEADINGS */
+
+.tagline {
+    text-align: center;
+    color: #A54055;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+h1 {
+    text-align: center;
+    color: #622347;
+    margin-bottom: 12px;
+    font-size: 32px;
+}
+
+.description {
+    text-align: center;
+    color: #622347;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* FORM */
+
+label {
+    display: block;
+    color: #622347;
+    margin: 20px 0 9px;
+    font-weight: 700;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    background: #fff8f5;
+    border: 1px solid #A54055;
+    border-radius: 12px;
+    color: #622347;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+    border-color: #E99856;
+    box-shadow: 0 0 10px rgba(233, 152, 86, 0.5);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* SUBMIT BUTTON */
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #E99856, #A54055);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #622347;
+    transform: translateY(-2px);
+}
+
+/* NOTE */
+
+.note {
+    text-align: center;
+    color: #622347;
+    background: rgba(255, 255, 255, 0.35);
+    padding: 14px;
+    border-radius: 10px;
+    margin-top: 22px;
+    font-size: 13px;
+}
+
+/* HISTORY LINK */
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: #A54055;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: #622347;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #E0B4B2;
+    margin-top: 30px;
+    padding: 15px;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+    .report-card {
+        padding: 25px 20px;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+}
